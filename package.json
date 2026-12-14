@@ -1,0 +1,21 @@
+{
+  "name": "@lisavault/crypto",
+  "version": "0.1.0",
+  "description": "The encryption code of the LisaVault password manager: key derivation, item encryption, key wrapping, the Recovery Kit, Send and TOTP.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://lisavault.com/security",
+  "keywords": ["lisavault", "password-manager", "zero-knowledge", "argon2id", "aes-gcm", "webcrypto"],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hash-wasm": "^4.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "typescript": "~6.0.2",
+    "vitest": "^4.1.10"
+  }
+}

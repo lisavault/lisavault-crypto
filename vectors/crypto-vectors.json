@@ -1,0 +1,128 @@
+{
+  "send": {
+    "secretB64u": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+    "password": "tiger 🐯",
+    "text": "Wi-Fi: HomeNet / P@ss,9876 — ॐ",
+    "passwordHash": "u0bUYMtEdTKhEP2Pe77px6Sca7iyiJWzzLK8wqHXIgU=",
+    "dataWithPassword": "v1.qmYhcoNc2gGOTqHD.vypJKRduu1PCanWopNm7H+fgqm0cws1SipwHFhoNUtAxBnPBIwvHEy6EmClER23KxAI=",
+    "dataNoPassword": "v1.WQhop4+NewJc+mPQ.b2wWiunZNO1GNmI+mrgHhsMuNk1vfq+Z4d18vZH2y4VstQNiaNt3tjig5dS6KoqwDyo="
+  },
+  "$comment": "Generated from the web implementation by scripts/emit-crypto-vectors.test.ts. The Android crypto MUST reproduce every value below byte for byte. Do not hand-edit.",
+  "generatedAt": "2026-08-19",
+  "input": {
+    "email": "Aditi.Sharma+bitsaver@Example.IN",
+    "masterPassword": "correct horse battery staple 42 — ॐ"
+  },
+  "saltUtf8": "bitsaver:aditi.sharma+bitsaver@example.in",
+  "saltHex": "62697473617665723a61646974692e736861726d612b6269747361766572406578616d706c652e696e",
+  "kdf": {
+    "argon2idFast": {
+      "kdf": {
+        "type": "argon2id",
+        "iterations": 2,
+        "memory": 32768,
+        "parallelism": 2
+      },
+      "masterKeyHex": "b6c7d9edaf6763369c56cf92b63398541701e392ee4e5c62729ede8760c118bc",
+      "authHashBase64": "lYAtmQuRn7h2rTz23Pbi14cPy0AbBJsznnBUIz57Sh0=",
+      "stretchedMasterKeyHex": "6892b864693801c8c7e4e26fa692ca9df0d2deb51f1852a23f953a61c372cbfd"
+    },
+    "argon2idReal": {
+      "kdf": {
+        "type": "argon2id",
+        "iterations": 3,
+        "memory": 65536,
+        "parallelism": 4
+      },
+      "masterKeyHex": "4b4797d0bebb56013207224fb772c4bfaebfa8ccb89724c1e3a0291ed7535900",
+      "authHashBase64": "49o3O/Ej2jvk0NbOOBGKJWX4MleRj3+TkmqZ9C2DBzQ=",
+      "stretchedMasterKeyHex": "dafd4ce7336bc3ce4233013ad3db05b41e45fa33ddc25fe504e82b0d405aa9dc"
+    },
+    "pbkdf2": {
+      "kdf": {
+        "type": "pbkdf2",
+        "iterations": 300000,
+        "memory": 0,
+        "parallelism": 0
+      },
+      "masterKeyHex": "23091d40f02f2b2dfa5bf82675e57ad098de76eba0d7fcdaf130c862b9a689ee",
+      "authHashBase64": "iS5Jm8uL7/spIuc9EpDIA9iOoUx7NUaWUdUKPbVudt4=",
+      "stretchedMasterKeyHex": "69b8a8946da64d7247cd710176af06b643f8bcfc5b8a6ac20bacff2d5a4a8942"
+    }
+  },
+  "hkdf": {
+    "ikmHex": "0b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4",
+    "cases": [
+      {
+        "info": "bitsaver-wrap-v1",
+        "outputHex": "0f74fd668da9cda832a9086f594e9e5ab8042a7807d92c2513f1fcb7d139db00"
+      },
+      {
+        "info": "bitsaver-recovery-key-v1",
+        "outputHex": "6d0d43d692e4662efef5e77c3db5fe6914cc04a0c8912d358ebcc59f339dadb9"
+      },
+      {
+        "info": "bitsaver-recovery-auth-v1",
+        "outputHex": "887641e608e45f13689a2ec5a2c8a001e4560ece39d7d4bfdb33990025927526"
+      },
+      {
+        "info": "bitsaver-export-v1",
+        "outputHex": "6a03bca8ce7615a28dc6dc5098a53d6f5ec9fba8e40ed31d9c1e13b61bc1e806"
+      }
+    ]
+  },
+  "aesGcm": {
+    "keyHex": "0b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4",
+    "keyBase64": "CxIZICcuNTxDSlFYX2ZtdHuCiZCXnqWss7rByM/W3eQ=",
+    "decryptCases": [
+      {
+        "encString": "v1.1C/CkxBGVAD+F5Gq.CeVtg2AdD7UaTt6iQXRJafxkrzVw5y5nb8adz2vbgcm4q6DKSU8=",
+        "plaintext": "bank password ॐ 🔐"
+      },
+      {
+        "encString": "v1.9yiksVW17GOH6MTP.b87LcRF8ygtGTmU1V5vxE7zMITwiGglTXlccr9/RieBDAJMcV9ce53GGgeBD4ERHaBSBiXW85nCBbiy1mHjo+9JcWx/tPnZw109GrWWNUmCAnNeEaRN36Rm22cU=",
+        "plaintextJson": {
+          "name": "HDFC NetBanking",
+          "login": {
+            "username": "aditi",
+            "password": "S3cr3t!"
+          }
+        }
+      }
+    ]
+  },
+  "recoveryKit": {
+    "code": "BS1-01234567-89ABCDEF-GHJKMNPQ-RSTVWXYZ",
+    "verifierBase64": "EVba4K4hbJs8iZPkxYyPCvdRls/UP+2ELweUuA+kF+M=",
+    "encStringUnderRecoveryKey": "v1.PiYcCM1pwJ3NwDTi.mGrL84w4Rqtz8IzXkEi1YDONR6Uy1YrPbg==",
+    "plaintext": "recovered"
+  },
+  "encryptedExport": {
+    "archivePassword": "archive-password-for-parity",
+    "archive": "{\n  \"source\": \"LisaVault\",\n  \"encrypted\": true,\n  \"format\": \"v1\",\n  \"exportedAt\": \"2026-12-06T11:48:38.354Z\",\n  \"kdf\": {\n    \"type\": \"argon2id\",\n    \"iterations\": 2,\n    \"memory\": 16384,\n    \"parallelism\": 1,\n    \"salt\": \"LiB/qaTefhRfhowQS2nTpw==\"\n  },\n  \"data\": \"v1.rV7K69+ZIa59SHDS.QtD4WPVYWaD8BR87hlJgM+NsuIeqFXU7gcSLCnYSlEOO4VyzPSUvqsUrKLeYaa0GEzBNIEHNoRyMNn3qEDwpytePLFaqsCQ6Y0X9JYvI9jJwzCHyfl9I6hzznYHQ4WfY74o0xTcqAuKrbSELQ+go68pw6HGubtEjQfuzhTfydi/ON9EjYzrzTg9/zWvaLG+tSdCPMwiHg5M476Cdrhb3OEsHWdD3LAeo0790T7JzpLrjV5BkOioWbR/xGakKj3TR+qUk2Pop15vUfvUnh226q1LV9EMWncosaZ1S4v7puzCHTMR+DTFupvPKbZUEKOXh/dmJL04gPqGPJYw6PL6uFnpGKkZq2ButJVqXMLBR6qk+WL2Mktzaf1trCSaEkemhctR6i6nzZ1EASYB+LPGhdjKiN/fBKHeXZvDDRxxGvQ/9ZkOX/2V2+3fmA1x+rIYac4N+4Add5UdxWZNrCnwuEa/rA+Jthg==\"\n}",
+    "expected": {
+      "itemName": "Parity Bank",
+      "itemUsername": "aditi@example.in",
+      "itemPassword": "correct horse battery staple",
+      "folderName": "Finance"
+    }
+  },
+  "crockfordBase32": {
+    "cases": [
+      {
+        "bytesHex": "0b121920272e353c434a51585f666d747b828990",
+        "encoded": "1C91J8175RTKRGTAA5C5YSKDEHXR52CG"
+      },
+      {
+        "input": "O1",
+        "equivalentTo": "01",
+        "bytesHex": "00"
+      },
+      {
+        "input": "IL",
+        "equivalentTo": "11",
+        "bytesHex": "08"
+      }
+    ]
+  }
+}
