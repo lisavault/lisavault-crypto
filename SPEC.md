@@ -128,6 +128,39 @@ the vault key. Family sharing and emergency access wrap a 32-byte key to a recip
 key (`rsa-wrap.ts`). Items in a shared collection are encrypted under that collection's own
 random 32-byte key, not anyone's vault key.
 
+### 6.1 Post-quantum wrapping (`pq-wrap.ts`, added 2026-12-29)
+
+RSA falls to a large quantum computer, and a wrapped key copied today could be opened then
+("harvest now, decrypt later"). So accounts also get a **post-quantum key pair**:
+**X-Wing** (draft-connolly-cfrg-xwing-kem: ML-KEM-768 from FIPS 203 combined with X25519),
+implemented by `@noble/post-quantum` (`ml_kem768_x25519`). An attacker must break both
+halves, so it is never weaker than X25519 alone.
+
+- Private key: a 32-byte X-Wing seed, stored as an EncString under the vault key.
+  Public key: 1216 bytes, base64.
+- Wrapping a 32-byte key to a recipient:
+
+  ```
+  (ct, ss) = X-Wing.Encapsulate(recipient public key)            ct = 1120 bytes
+  kek      = HKDF-SHA256(ikm = ss, salt = empty, info = "lisavault-pq-wrap-v1\n" + purpose)
+  wrapped  = "pq1." + base64(ct) + "." + base64(iv) + "." + base64(AES-256-GCM(kek, key))
+  ```
+
+  `purpose` is `collection` (a shared-folder key) or `emergency` (a vault key for emergency
+  access), so a wrap made for one cannot be presented as the other. Every wrap uses a fresh
+  encapsulation.
+- Unwrapping tells the two schemes apart by the `pq1.` prefix and accepts both.
+- Wrapping uses `pq1` only when the recipient has a post-quantum key **and** the client's
+  `WRITE_PQ_WRAP` switch is on; otherwise RSA. The switch stays off until every client that
+  opens shared items can read `pq1`.
+- Test vector: `vectors/crypto-vectors.json` → `pqWrap` (seed, public key, key, one wrap per
+  purpose).
+
+**What this does not change:** the vault itself. Items, the vault key's own wraps and the
+Recovery Kit are AES-256-GCM under keys from Argon2id and HKDF; no public-key step is involved
+there, and a quantum computer does not break them. ⚠️ `@noble/post-quantum` is self-audited by
+its author, not independently audited.
+
 ## 7. Send (encrypted text by link)
 
 ```

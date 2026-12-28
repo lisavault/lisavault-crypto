@@ -5,12 +5,20 @@
   "type": "module",
   "license": "MIT",
   "homepage": "https://lisavault.com/security",
-  "keywords": ["lisavault", "password-manager", "zero-knowledge", "argon2id", "aes-gcm", "webcrypto"],
+  "keywords": [
+    "lisavault",
+    "password-manager",
+    "zero-knowledge",
+    "argon2id",
+    "aes-gcm",
+    "webcrypto"
+  ],
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@noble/post-quantum": "0.8.1",
     "hash-wasm": "^4.12.0"
   },
   "devDependencies": {

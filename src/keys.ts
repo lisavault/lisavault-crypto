@@ -7,6 +7,7 @@ import {
   deriveStretchedMasterKey,
   type KdfParams,
 } from './kdf'
+import { generatePqKeyPair } from './pq-wrap'
 import { deriveRecoveryMaterial, generateRecoveryCode } from './recovery'
 
 /**
@@ -43,6 +44,9 @@ export interface AccountCreation {
   recoveryVerifier: string
   publicKey: string
   protectedPrivateKey: EncString
+  /** Post-quantum (X-Wing) key pair for keys other people hand to this account — see pq-wrap.ts. */
+  pqPublicKey: string
+  protectedPqPrivateKey: EncString
   /** Shown to the user exactly once. Never sent anywhere, never recoverable. */
   recoveryCode: string
   vaultKey: CryptoKey
@@ -150,8 +154,9 @@ export async function createAccountKeys(
   wipe(vaultKeyBytes)
 
   const { publicKey, protectedPrivateKey } = await generateRsaKeyPair(vaultKey)
+  const { pqPublicKey, protectedPqPrivateKey } = await generatePqKeyPair(vaultKey)
 
-  return { ...wrapped, publicKey, protectedPrivateKey, vaultKey }
+  return { ...wrapped, publicKey, protectedPrivateKey, pqPublicKey, protectedPqPrivateKey, vaultKey }
 }
 
 /** The credential to send at login. Derives, hashes, and forgets the master key. */
