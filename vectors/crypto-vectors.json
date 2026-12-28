@@ -4,8 +4,8 @@
     "password": "tiger 🐯",
     "text": "Wi-Fi: HomeNet / P@ss,9876 — ॐ",
     "passwordHash": "u0bUYMtEdTKhEP2Pe77px6Sca7iyiJWzzLK8wqHXIgU=",
-    "dataWithPassword": "v1.qmYhcoNc2gGOTqHD.vypJKRduu1PCanWopNm7H+fgqm0cws1SipwHFhoNUtAxBnPBIwvHEy6EmClER23KxAI=",
-    "dataNoPassword": "v1.WQhop4+NewJc+mPQ.b2wWiunZNO1GNmI+mrgHhsMuNk1vfq+Z4d18vZH2y4VstQNiaNt3tjig5dS6KoqwDyo="
+    "dataWithPassword": "v1.cYqDgk9Ct/akoPHt.12o5+MoEnmKTmBHzooFmxnCABk3JIHRT09WvuVH5wWj+ndfOg3XrrTo3sWIqZ1ym0mc=",
+    "dataNoPassword": "v1.7Qq88NGht+FTc5lt.5iNMaPCPIhNtcPbob8goKeDyRyklWKRasMRKSL/tL5qxNt6lmBfzmhHoXndISUD6+/g="
   },
   "$comment": "Generated from the web implementation by scripts/emit-crypto-vectors.test.ts. The Android crypto MUST reproduce every value below byte for byte. Do not hand-edit.",
   "generatedAt": "2026-08-19",
@@ -76,11 +76,11 @@
     "keyBase64": "CxIZICcuNTxDSlFYX2ZtdHuCiZCXnqWss7rByM/W3eQ=",
     "decryptCases": [
       {
-        "encString": "v1.1C/CkxBGVAD+F5Gq.CeVtg2AdD7UaTt6iQXRJafxkrzVw5y5nb8adz2vbgcm4q6DKSU8=",
+        "encString": "v1.c88CcQQH3pOSA58p.y2q5UrTDiZOtaZh8+9fLwtElbvjjjzvV39jjNeze3DHTykxQnOk=",
         "plaintext": "bank password ॐ 🔐"
       },
       {
-        "encString": "v1.9yiksVW17GOH6MTP.b87LcRF8ygtGTmU1V5vxE7zMITwiGglTXlccr9/RieBDAJMcV9ce53GGgeBD4ERHaBSBiXW85nCBbiy1mHjo+9JcWx/tPnZw109GrWWNUmCAnNeEaRN36Rm22cU=",
+        "encString": "v1.WSiz3n6g0xPw/QYS.mSNq7DswzOUoZfuq6dPldLbdzVMU3WzhOCRf3OLpI3hZJE1E63pNgbI0bI+1R/OcnwzYFEb4BH4Cct3T2xa+DV6iZfWOzkH+oZlhoBslnLp3QrSuXlr1e9h0akI=",
         "plaintextJson": {
           "name": "HDFC NetBanking",
           "login": {
@@ -91,15 +91,78 @@
       }
     ]
   },
+  "itemSeal": {
+    "label": "lisavault-item-v2",
+    "keyHex": "0b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4",
+    "associatedDataExample": {
+      "seal": {
+        "id": "LisaVaultParityItem01_",
+        "revision": 7
+      },
+      "binding": {
+        "type": 1,
+        "place": "personal"
+      },
+      "utf8": "lisavault-item-v2\nLisaVaultParityItem01_\n7\n1\npersonal"
+    },
+    "openCases": [
+      {
+        "encString": "v2.LisaVaultParityItem01_.7.O2x6i6AXJwueYhx+.iAql/9eUoFb6jffOn3rtzG2lln0wTvoIcdkuFQqAgYr8vgpM/ZkEww2rJbfj5NjBixJt2/GmSZQ93Y7a3Mm3dSXI3ofrjHE1k9cYZU3jMhC/qLNFeeGg0GU=",
+        "type": 1,
+        "place": "personal",
+        "plaintext": "{\"name\":\"GST portal\",\"login\":{\"username\":\"sharma\",\"password\":\"P@ss-ॐ\"}}",
+        "seal": {
+          "id": "LisaVaultParityItem01_",
+          "revision": 7
+        }
+      },
+      {
+        "encString": "v2.LisaVaultParityItem01_.1.mQH4sURZFijh8NB4.dsiDNMZ0dRiY2LqNJWvwiI8lLgGcaVegXvv8Cce8aeHdt781npKLin1FyrLSnHk7aFOKH7FJKHB6FhbJYajq/Ogvbo0pHGPXYRr+vCuUDZtTFYXpQ9qxL0k=",
+        "type": 3,
+        "place": "65f0c0ffee0000000000abcd",
+        "plaintext": "{\"name\":\"GST portal\",\"login\":{\"username\":\"sharma\",\"password\":\"P@ss-ॐ\"}}",
+        "seal": {
+          "id": "LisaVaultParityItem01_",
+          "revision": 1
+        }
+      }
+    ],
+    "refuseCases": [
+      {
+        "why": "different type",
+        "encString": "v2.LisaVaultParityItem01_.7.O2x6i6AXJwueYhx+.iAql/9eUoFb6jffOn3rtzG2lln0wTvoIcdkuFQqAgYr8vgpM/ZkEww2rJbfj5NjBixJt2/GmSZQ93Y7a3Mm3dSXI3ofrjHE1k9cYZU3jMhC/qLNFeeGg0GU=",
+        "type": 2,
+        "place": "personal"
+      },
+      {
+        "why": "different place",
+        "encString": "v2.LisaVaultParityItem01_.7.O2x6i6AXJwueYhx+.iAql/9eUoFb6jffOn3rtzG2lln0wTvoIcdkuFQqAgYr8vgpM/ZkEww2rJbfj5NjBixJt2/GmSZQ93Y7a3Mm3dSXI3ofrjHE1k9cYZU3jMhC/qLNFeeGg0GU=",
+        "type": 1,
+        "place": "65f0c0ffee0000000000abcd"
+      },
+      {
+        "why": "shared item shown as personal",
+        "encString": "v2.LisaVaultParityItem01_.1.mQH4sURZFijh8NB4.dsiDNMZ0dRiY2LqNJWvwiI8lLgGcaVegXvv8Cce8aeHdt781npKLin1FyrLSnHk7aFOKH7FJKHB6FhbJYajq/Ogvbo0pHGPXYRr+vCuUDZtTFYXpQ9qxL0k=",
+        "type": 3,
+        "place": "personal"
+      },
+      {
+        "why": "revision edited",
+        "encString": "v2.LisaVaultParityItem01_.8.O2x6i6AXJwueYhx+.iAql/9eUoFb6jffOn3rtzG2lln0wTvoIcdkuFQqAgYr8vgpM/ZkEww2rJbfj5NjBixJt2/GmSZQ93Y7a3Mm3dSXI3ofrjHE1k9cYZU3jMhC/qLNFeeGg0GU=",
+        "type": 1,
+        "place": "personal"
+      }
+    ]
+  },
   "recoveryKit": {
     "code": "BS1-01234567-89ABCDEF-GHJKMNPQ-RSTVWXYZ",
     "verifierBase64": "EVba4K4hbJs8iZPkxYyPCvdRls/UP+2ELweUuA+kF+M=",
-    "encStringUnderRecoveryKey": "v1.PiYcCM1pwJ3NwDTi.mGrL84w4Rqtz8IzXkEi1YDONR6Uy1YrPbg==",
+    "encStringUnderRecoveryKey": "v1.bHQDBBraR+cuBzfL.dBZkcczgmUePprI2WL2B15TkE1B7zAZ+fQ==",
     "plaintext": "recovered"
   },
   "encryptedExport": {
     "archivePassword": "archive-password-for-parity",
-    "archive": "{\n  \"source\": \"LisaVault\",\n  \"encrypted\": true,\n  \"format\": \"v1\",\n  \"exportedAt\": \"2026-12-06T11:48:38.354Z\",\n  \"kdf\": {\n    \"type\": \"argon2id\",\n    \"iterations\": 2,\n    \"memory\": 16384,\n    \"parallelism\": 1,\n    \"salt\": \"LiB/qaTefhRfhowQS2nTpw==\"\n  },\n  \"data\": \"v1.rV7K69+ZIa59SHDS.QtD4WPVYWaD8BR87hlJgM+NsuIeqFXU7gcSLCnYSlEOO4VyzPSUvqsUrKLeYaa0GEzBNIEHNoRyMNn3qEDwpytePLFaqsCQ6Y0X9JYvI9jJwzCHyfl9I6hzznYHQ4WfY74o0xTcqAuKrbSELQ+go68pw6HGubtEjQfuzhTfydi/ON9EjYzrzTg9/zWvaLG+tSdCPMwiHg5M476Cdrhb3OEsHWdD3LAeo0790T7JzpLrjV5BkOioWbR/xGakKj3TR+qUk2Pop15vUfvUnh226q1LV9EMWncosaZ1S4v7puzCHTMR+DTFupvPKbZUEKOXh/dmJL04gPqGPJYw6PL6uFnpGKkZq2ButJVqXMLBR6qk+WL2Mktzaf1trCSaEkemhctR6i6nzZ1EASYB+LPGhdjKiN/fBKHeXZvDDRxxGvQ/9ZkOX/2V2+3fmA1x+rIYac4N+4Add5UdxWZNrCnwuEa/rA+Jthg==\"\n}",
+    "archive": "{\n  \"source\": \"LisaVault\",\n  \"encrypted\": true,\n  \"format\": \"v1\",\n  \"exportedAt\": \"2026-12-28T16:51:51.865Z\",\n  \"kdf\": {\n    \"type\": \"argon2id\",\n    \"iterations\": 2,\n    \"memory\": 16384,\n    \"parallelism\": 1,\n    \"salt\": \"gNPba9xFf8GokUoTx/cVVg==\"\n  },\n  \"data\": \"v1.k/eN3Kiv3FcVgXGp.yVuSKm0698V2Ep+9ddsH4vyW6OB4lKQt0lfH0bI+zRPVTfEIXc0WIa40gFk4opEEzorThGniJ9TdBouBMzyYVpe9sWL0euZsejGxsLB9Sj45RrXlYMvgTzlXL2KBP74iac6THGMshgOB9vPoXj9kujGQPEcgsexxXpYuftlJEknYy4Vl8iWVjIaNFUEuR9fmoBp2yUug4voR9l4J7qFVFIH67dq63zb2yClsC3G29CsprvJ4GMXJtUeNIgHjm2McGRUTaSyLBzlfScsMVFLRyvY/YCfB4R0xGbdW+TEvNGuLNPx8knpPDd2lKdk1iZ/x2xtbieKSwApqW/trV864WfSTLsUwU8m6h3F6Yi5uq5fhz+sTzUmK3i2YiFf/0/pZuaoNC95749cj26oAzxxqEwwp9Cif94mZslhtHlQayPEyUk9X2o4uN5Ll+e//gHGYAgKRkd7Ryf3vvrgL9zvj62S0QqJDtA==\"\n}",
     "expected": {
       "itemName": "Parity Bank",
       "itemUsername": "aditi@example.in",

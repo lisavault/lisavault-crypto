@@ -6,6 +6,7 @@
  *
  *   encoding.ts   byte/string conversions, Crockford base32, wipe, constant-time compare
  *   encstring.ts  the AES-256-GCM "v1.<iv>.<ct>" wire format
+ *   item-seal.ts  the v2 item format: v1 plus item id, revision, type and place bound in
  *   kdf.ts        Argon2id / PBKDF2 derivation, HKDF expansion, authHash, param bounds
  *   kdf-pin.ts    downgrade-comparison policy — retained for the day the KDF is
  *                 per-account again; ACCOUNT_KDF makes it inert today
@@ -17,6 +18,7 @@
 
 export * from './encoding'
 export * from './encstring'
+export * from './item-seal'
 export * from './kdf'
 // Downgrade defence for the login path. Pure policy — the storage each client pins to
 // differs (localStorage / chrome.storage.local / Android prefs), the RULES must not.

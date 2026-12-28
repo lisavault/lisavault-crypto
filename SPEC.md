@@ -69,6 +69,44 @@ The server therefore cannot see which websites a vault holds. It can see the ite
 
 Folder names are encrypted the same way.
 
+### 4.1 Item format v2 — items bound to where they belong
+
+```
+v2.<item id>.<revision>.<base64 IV>.<base64 ciphertext‖tag>
+```
+
+Same AES-256-GCM, plus **associated data** that binds the ciphertext to:
+
+| | |
+|---|---|
+| item id | 128 random bits made by the client when the item is created, base64url (22 characters), kept for the item's life |
+| revision | a counter raised by one on every change |
+| type | the item type |
+| place | `personal`, or the id of the shared folder the item lives in |
+
+The associated data is the UTF-8 encoding of these five lines joined by `\n`:
+
+```
+lisavault-item-v2
+<item id>
+<revision>
+<type>
+<place>
+```
+
+Type and place are taken from the item's row, never from the blob. So a v2 item shown with
+a different type, moved between a personal vault and a shared folder, or with its id or
+revision edited, **fails to decrypt** — the server can no longer rearrange items it cannot
+read. Because the id and revision are authenticated, a client also detects two rows claiming
+the same item (a copy) and a revision lower than one it has already accepted (a rollback),
+and shows a warning on that item rather than hiding it. Not covered: an item removed or
+withheld entirely.
+
+v1 items remain readable. **Status:** reading v2 is built into every client and ships with
+their next releases; items are still written as v1 until every app version in use can read
+v2, and only then does writing switch over. Implementation:
+[`src/item-seal.ts`](src/item-seal.ts).
+
 ## 5. Recovery Kit
 
 ```
